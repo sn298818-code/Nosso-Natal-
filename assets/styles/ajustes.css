@@ -245,3 +245,4 @@ body .page.belem .bethStage{animation:bethlehem-arrive .7s cubic-bezier(.2,.7,.2
 @media(prefers-reduced-motion:reduce){
  body .page.belem .bethStage{animation:none}
 }
+body .page.village .bank{display:none}
