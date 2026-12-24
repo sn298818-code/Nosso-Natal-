@@ -3076,8 +3076,8 @@ body .page:after{display:none}
 body .page .round,body .page .cta{backdrop-filter:none;-webkit-backdrop-filter:none}
 .page .living .snowX i:nth-child(even),.page .shine i:nth-child(3n){display:none}
 .page .shine i:nth-child(even),.page .bethDust i:nth-child(even){display:none}
-.page .living .ropeX i,.page .lights svg *,.page .shine i,.page .living .snowX *{filter:none!important}
-.page .living .ropeX i:nth-child(even),.page .lights svg :nth-child(2n){animation:none!important}
+.page .living .ropeX i,.page .shine i,.page .living .snowX *{filter:none!important}
+.page:not(.red):not(.green) .lights svg :nth-child(2n){animation:none!important}
 .page .living .stageX,.page .friends,.page .invite,.page .fly,.page .aurora,.page .snow,.page .villageSnow{will-change:transform}
 .page .vision .rays{animation:none;will-change:transform}
 @media(max-width:850px),(pointer:coarse){
@@ -3184,12 +3184,13 @@ body .page .objects .obj>img,body .page .objects .obj>svg{animation:none!importa
 body .page .kitArt,body .page .kitArt img{animation:none;transition:none;filter:none}
 .kitArt{contain:layout paint}
 .kitStrip,.kitTabs{scroll-snap-type:none}
-body .page :is(.bethDust,.bethComet,.snowX,.aurora,.comet,.popX){display:none}
-body .page :is(.lights,.land,.ropeX,.chalet,.vision,.trimX) *,body .page .wish-btn:before,body .page .wish-btn img,body .page.village .bethLink img{animation:none!important}
+body .page :is(.bethDust,.bethComet,.aurora,.comet,.popX){display:none}
+body .page:not(.red):not(.green) .snowX{display:none}
+body .page:not(.red):not(.green) :is(.lights,.land,.ropeX,.chalet,.vision,.trimX) *,body .page .wish-btn:before,body .page .wish-btn img,body .page.village .bethLink img{animation:none!important}
 body .page .round,body .modal,body .inside{backdrop-filter:none!important}
 @media(orientation:landscape) and (max-width:670px){.page.intro .mountNow{font-size:12px;padding:0 8px;height:34px}.page.intro .head .label{visibility:hidden}}
 body .page .living .stageX,body .page .invite,body .page .fly,body .page .friends,body .page .kitStage,body .page .kitTray{filter:none;will-change:auto}
-body .page .living .ropeX i,body .page .lights *,body .page .shine,body .page .kitTray *{transition:none!important;animation:none!important}
+body .page .shine,body .page .kitTray *,body .page:not(.red):not(.green) .lights *{transition:none!important;animation:none!important}
 body .page .kitTray,body .page .kitHeading{contain:layout style}
 body .page .kitArt img{pointer-events:none}
 body .page .kitStrip{scroll-behavior:auto}
@@ -3212,10 +3213,10 @@ body .page.village:has(.villageFigure) .objects .friends{left:43%;width:min(30vw
  .page.village .villageFigure{left:calc(50% + 17svh)}
  body .page.village:has(.villageFigure) .objects .friends{left:calc(50% - 13svh);width:37svh}
 }
-.page .living .stageX img{animation:none!important;opacity:1}
+.page .living .stageX img{opacity:1}
 .cast .actor.bird{left:50%;bottom:85%;will-change:transform;filter:none}
 .cast .actor{overflow:hidden}
-body .page.door>.entry,body .page.village>.world,body .page.village:after,body .page>.living,body .page.ending>section{animation:none!important}
+body .page.door>.entry,body .page.village>.world,body .page.village:after,body .page.ending>section{animation:none!important}
 .cast .actor>canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
 .villageFigure .snowHint{position:absolute;top:100%;left:50%;translate:-50% 0;font-size:clamp(10px,min(3.1vw,2.15svh),15px);font-weight:700;color:#184c48;text-shadow:0 1px 2px white,0 0 5px white;white-space:nowrap;line-height:1.1}
 /* Reserve space around the system bars and base each composition on its available height. */
@@ -3572,4 +3573,4 @@ body .page .bulbHD{filter:none}
 @media(min-width:521px) and (max-aspect-ratio:27/20){
  body .page.village .objects .obj span{min-width:0}
 }
-</style><link rel="preload" as="image" href="assets/images/inicio.webp"><link rel="stylesheet" href="assets/styles/ajustes.css?v=20261224al"></head><body style="margin:0;background:#a31428"><div id="root"></div></body></html>
+</style><link rel="preload" as="image" href="assets/images/inicio.webp"><link rel="stylesheet" href="assets/styles/ajustes.css?v=20261224am"></head><body style="margin:0;background:#a31428"><div id="root"></div></body></html>
