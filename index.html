@@ -1404,6 +1404,10 @@ function FestaX({ tree }) {
                 ReadyArt,
                 {
                   src: cur < 0 ? qv : bonusX[cur],
+                  srcSet:
+                    cur < 0
+                      ? `${qv} 1x, ${qv.replace(".webp", "-2x.webp")} 2x`
+                      : `${bonusX[cur]} 1x, ${bonusX[cur].replace(".webp", "-2x.webp")} 2x`,
                   alt: cur < 0 ? "Snoopy e Woodstock com presentes" : text[cur],
                 },
                 tick,
