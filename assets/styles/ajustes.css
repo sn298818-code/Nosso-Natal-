@@ -1,0 +1,247 @@
+html,body{overflow-x:clip}
+@media(prefers-reduced-motion:reduce){
+ body .page>section,body .page .world,body .page .head,body .page .letterpaper,body .page .stageX img{animation:none!important}
+}
+body .page::after,body .paper::after{display:none}
+body .page .round,body .modal::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}
+body .page .letterpaper,body dialog.modal{overflow-y:auto;overscroll-behavior:contain;max-width:calc(100vw - 24px)}
+body dialog.modal{max-height:calc(100dvh - 24px)}
+body .page.game .kitStage .kitArt{max-width:94cqw;max-height:94cqh;width:auto;aspect-ratio:1}
+body .page .kitTray,body .page .kitStrip,body .page .kitTabs,body .page .kitColors,body .page .kitRow{min-width:0}
+body .page .kitColors,body .page .kitTabs,body .page .kitStrip{overflow-x:auto;overscroll-behavior-x:contain}
+body .page .kitGrid{max-height:80dvh;overflow:auto}
+body .page .world .quote{max-width:min(92vw,680px);text-wrap:balance}
+body .page .living .tipX{text-wrap:balance}
+body .page .living .stageX img{max-width:100%;object-fit:contain}
+body .page .bethScroll{overflow-y:auto}
+body .page .verse{overflow-wrap:anywhere}
+body .page .letterpaper{max-height:calc(100svh - var(--clear,60px) - 12px)}
+body .page.intro .invite{max-width:89vw;object-fit:contain}
+body .page.door .entry .threshold{max-width:94vw}
+@media(min-aspect-ratio:1351/1000){
+ body .page.village{--duo:min(29vw,49svh,620px);--snowman:min(16vw,28svh,340px);--ground:max(11svh,calc(var(--below) + 25px));--pairGap:0px}
+ body .page.village .objects .phono{left:20%}
+ body .page.village .objects .souvenir{left:80%}
+ body .page.village .lane .chalet{left:24%;width:min(10vw,15svh);bottom:43%}
+ body .page.village .lane .home1{left:auto;right:24%}
+ body .page.intro .invite{height:min(41svh,490px)}
+ body .page.green .living .stageX{width:min(58svh,calc((76svh - var(--stageY))*1.13),46vw,660px)}
+ body .page.red .living .stageX{height:min(43svh,calc(74svh - var(--stageY)));width:min(53svh,45vw,590px)}
+}
+@media(max-width:520px) and (orientation:portrait){
+ body .page.village .lane .chalet{
+  left:13%;right:auto;width:21vw;bottom:49.5%;min-height:0
+ }
+ body .page.village .lane .home1{
+  left:auto;right:13%
+ }
+ body .page.village:has(.villageFigure) .objects .friends{
+  width:min(56vw,42svh);bottom:30%
+ }
+ body .page.village .villageFigure{
+  left:82%;width:min(28vw,21svh);bottom:30%;translate:-50% 0
+ }
+ body .page.village .objects{
+  grid-template-rows:repeat(2,clamp(74px,11svh,92px));gap:clamp(6px,1.8vw,10px)
+ }
+}
+@media(max-width:520px) and (orientation:portrait) and (max-height:620px){
+ body .page.village{
+  --sceneBottom:calc(var(--floor) + clamp(148px,22svh,184px) + clamp(6px,1.8vw,10px) + 2svh)
+ }
+ body .page.village .lane .chalet{
+  left:10%;right:auto;width:18vw;bottom:52%;min-height:0
+ }
+ body .page.village .lane .home1{
+  left:auto;right:10%
+ }
+ body .page.village:has(.villageFigure) .objects .friends{
+  position:absolute;left:4%;right:auto;width:38vw;bottom:var(--sceneBottom);
+  z-index:4;display:block;opacity:1;visibility:visible;translate:none;transform:none
+ }
+ body .page.village .villageFigure{
+  position:absolute;left:auto;right:4%;width:22vw;bottom:var(--sceneBottom);translate:none
+ }
+ body .page.village .snowHint{
+  width:max-content;max-width:calc(100vw - 24px);font-size:clamp(9px,2.8vw,12px);
+  line-height:1.15;white-space:nowrap;overflow:visible
+ }
+}
+@media(max-aspect-ratio:1350/1000){
+ body .page.village{--duo:min(56vw,34svh);--snowman:min(34vw,22svh);--pairGap:1vw}
+ body .page.village .objects .obj span{white-space:nowrap}
+ body .page.village .vtitle p{max-width:90vw;margin-inline:auto}
+ body .page .world .quote{font-size:clamp(15px,2.6svh,24px)}
+}
+@media(max-width:360px){
+ body .page .kitTray{max-width:96vw}
+ body .page .kitTray button{flex-shrink:0}
+ body .page.village .objects .obj span{font-size:11px!important;padding-inline:3px}
+ body .page.village .vtitle h2{font-size:min(12vw,7.5svh)}
+ body .page .letterpaper{padding:16px}
+ body .page .letterpaper p{font-size:15px!important}
+}
+@media(max-height:480px) and (orientation:landscape){
+ body .page .world .quote{max-width:42vw;font-size:clamp(14px,4svh,18px)}
+ body .page .living .actionsX .actX{min-width:0}
+ body .page .living .actionsX .actX small{font-size:11px}
+ body .page .kitTray button{min-width:0}
+ body .page .letterpaper p{font-size:15px!important}
+ body .page .letterpaper{padding:16px 24px}
+ body .page .bethTools button{padding:6px 9px}
+}
+.tree-loading{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+ color:#fff6d2;font:600 16px Nunito,sans-serif;text-align:center
+}
+.tree-loading::before{
+ width:32px;height:32px;border:3px solid #fff6d266;border-top-color:#ffd978;
+ border-radius:50%;content:"";animation:tree-loading-spin .8s linear infinite
+}
+@keyframes tree-loading-spin{to{transform:rotate(360deg)}}
+.page.village>section.village{
+ background-image:url("../images/natal-central-house-bg.webp");
+ background-position:center;background-repeat:no-repeat;background-size:cover;z-index:auto
+}
+body .page.village .objects{z-index:6}
+body .page.village .land>svg:last-child{z-index:auto}
+@media(max-aspect-ratio:11/10){
+ body .page.village .bank{
+  display:block;z-index:5;height:min(20vh,25vw);bottom:47%;left:-5vw;opacity:.95
+ }
+ body .page.village .bank1{left:auto;right:-6vw}
+ body .page.village .objects,
+ body .page.village .vtitle,
+ body .page.village .sky-switch,
+ body .page.village .wish-btn{z-index:6}
+}
+.page.village .central-house{
+ position:absolute;z-index:8;top:37%;left:50%;width:min(25vw,36vh);height:min(24vh,34vw);
+ translate:-50% 0;border:0;border-radius:20%;background:transparent;cursor:pointer
+}
+.page.village .central-house:hover{background:radial-gradient(ellipse,#ffe38a44,transparent 72%)}
+.page.village .central-house:focus-visible{outline:3px solid #ffe38a;outline-offset:3px}
+.living .room-switch{
+ position:absolute;z-index:12;top:50%;right:clamp(12px,3vw,34px);translate:0 -50%;
+ display:grid;width:clamp(46px,6.5vw,60px);height:clamp(46px,6.5vw,60px);
+ place-items:center;padding:0;border:1px solid #fff9;border-radius:50%;
+ background:#102a31c9;color:#fff7e2;box-shadow:0 3px 12px #100a0866;
+ font:600 38px/1 Nunito,sans-serif;cursor:pointer
+}
+.room-switch-arrow{display:block;translate:0 -2px;font-size:42px;line-height:1}
+.room-switch:hover{background:#173d46ed;scale:1.08}
+.room-switch:focus-visible{outline:3px solid #ffe38a;outline-offset:3px}
+@media(max-aspect-ratio:3/4){
+ .page.village .central-house{top:38%;width:min(60vw,38vh);height:min(26vh,44vw)}
+ .living .room-switch{right:12px;width:48px;height:48px;font-size:34px}
+}
+body .page.red .litX .parcelX i{
+ transform:translate(8%,-55%) rotate(7deg);transition-duration:.65s;
+ transition-timing-function:cubic-bezier(.2,.7,.25,1)
+}
+body .page.red .actX{
+ transition-duration:.4s;transition-timing-function:cubic-bezier(.2,.7,.25,1)
+}
+body .page.red .actX:hover,body .page.red .actX:focus-visible{
+ transform:translateY(-2px)
+}
+body .page .atelier{
+ --bar:clamp(180px,33svh,270px)
+}
+body .page .atelier .kitTray{
+ width:min(96%,680px);max-height:100%;align-self:stretch;justify-self:center;
+ grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(60px,1fr) auto;
+ grid-template-areas:"categories categories" "items items" "colors remove";gap:7px;min-height:0;
+ overflow:hidden;padding:9px
+}
+body .page .atelier .kitTray>.kitRow{display:contents}
+body .page .atelier .kitMenu,body .page .atelier .kitArrow{display:none}
+body .page .atelier .kitTabs{
+ grid-area:categories;flex:1 1 auto;min-height:34px;overflow-x:auto;overflow-y:hidden;
+ padding:0 18px 2px 0;mask-image:linear-gradient(to right,black calc(100% - 20px),transparent);
+ scroll-snap-type:x proximity
+}
+body .page .atelier .kitTabs button{
+ flex:none;height:34px;padding-inline:9px;white-space:nowrap
+}
+body .page .atelier .kitStrip{
+ grid-area:items;display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));
+ grid-auto-rows:max-content;align-content:start;gap:7px;min-height:0;
+ max-height:min(16svh,120px);overflow-x:hidden;overflow-y:auto;scroll-snap-type:none
+}
+body .page .atelier .kitStrip button{
+ width:100%;height:auto;aspect-ratio:1;scroll-snap-align:none
+}
+body .page .atelier .kitStrip i{
+ inset:0;width:100%;height:100%;max-height:none;margin:0;aspect-ratio:auto
+}
+body .page .atelier .kitColors{grid-area:colors}
+body .page .atelier .kitRemove{grid-area:remove;justify-self:end;padding-inline:12px}
+@media(min-width:720px) and (min-aspect-ratio:6/5){
+ body .page .atelier .kitTray{
+  width:min(96%,560px);height:min(45svh,410px);align-self:center;
+  grid-template-columns:minmax(126px,.72fr) minmax(0,1.65fr) auto;
+  grid-template-rows:minmax(0,1fr) auto;
+  grid-template-areas:"categories items items" "categories colors remove";
+  gap:9px;padding:10px
+ }
+ body .page .atelier .kitTabs{
+  flex-direction:column;align-items:stretch;gap:4px;min-height:0;
+  overflow-x:hidden;overflow-y:auto;padding:0 8px 0 0;
+  border-right:1px solid #d9b574;scroll-snap-type:none
+ }
+ body .page .atelier .kitTabs::before{
+  content:"Categorias";padding:3px 4px 7px;font-size:13px;font-weight:900
+ }
+ body .page .atelier .kitTabs button{
+  width:100%;height:auto;min-height:34px;padding:7px 8px;text-align:left;
+  white-space:normal;scroll-snap-align:none
+ }
+ body .page .atelier .kitStrip{
+  grid-template-columns:repeat(auto-fill,minmax(50px,1fr));max-height:none;height:100%
+ }
+ body .page .atelier .kitColors{
+  padding-top:7px;border-top:1px solid #d9b574
+ }
+}
+@media(max-height:460px) and (orientation:landscape){
+ body .page .atelier{--bar:clamp(160px,43svh,195px)}
+ body .page .atelier .kitStrip{max-height:min(14svh,64px)}
+ body .page .atelier .kitTray{gap:4px;padding:6px}
+}
+@media(max-width:520px) and (orientation:portrait){
+ body .page:is(.red,.green) .living{
+  background-size:150% 150%;background-position:center
+ }
+ body .page:is(.red,.green) .living .woodFloor{
+  background-size:150% 150%;background-position:center
+ }
+ body .page:is(.red,.green) .living :is(.viewOutside,.fireside){scale:1.45}
+ body .page:is(.red,.green) .living .viewOutside{bottom:65%}
+}
+body .page.village .objects .friends{z-index:4}
+body .page.village .villageFigure img{scale:1.12}
+@media(max-width:520px) and (orientation:portrait) and (max-height:620px){
+ body .page.village:has(.villageFigure) .objects .friends{
+  translate:clamp(18px,6vw,24px) 0
+ }
+}
+@media(max-width:520px) and (orientation:portrait){
+ body .page.village .objects .friends{scale:1.06}
+ body .page.village .villageFigure{
+  bottom:calc(30% + 8px);translate:calc(-50% - 10px) 0
+ }
+}
+@media(max-width:520px) and (orientation:portrait) and (max-height:620px){
+ body .page.village .villageFigure{
+  right:calc(4% + 10px);bottom:calc(var(--sceneBottom) + 8px);translate:none
+ }
+}
+body .page.belem .bethStage{animation:bethlehem-arrive .7s cubic-bezier(.2,.7,.25,1) both}
+@keyframes bethlehem-arrive{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+ body .page.belem .bethStage{animation:none}
+}
