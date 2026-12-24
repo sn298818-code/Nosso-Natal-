@@ -178,7 +178,7 @@ const saved=new Blob(['<!doctype html><html lang="pt-BR"><head><meta charset="ut
 function mM(){
  const h=v.jsx
  const [tracks,update]=st.useState(natalInitialTracks),[idx,setIdx]=st.useState(natalOpeningTrackIndex<0?0:natalOpeningTrackIndex),[on,setOn]=st.useState(false),[shuffle,setShuffle]=st.useState(false),[repeat,setRepeat]=st.useState(false),[volume,vol]=st.useState(.46),[notice,notify]=st.useState(""),[saving,setSaving]=st.useState(false)
- const player=st.useRef(null),session=st.useRef(0),timer=st.useRef(),current=st.useRef(null),files=st.useRef([]),sceneTrack=st.useRef(false)
+ const player=st.useRef(null),session=st.useRef(0),timer=st.useRef(),current=st.useRef(null),files=st.useRef([]),sceneTrack=st.useRef(false),sceneRestore=st.useRef(null)
  if(!player.current)player.current=new Audio()
  const audio=player.current,track=tracks[idx],mine=tracks.filter(t=>t.mine)
  const full=tracks.filter(t=>!t.url).length
@@ -186,7 +186,7 @@ function mM(){
  function pause(){
   session.current++;clearTimeout(timer.current);audio.onerror=null;audio.pause();setOn(false)
  }
- function play(i,list=tracks,resume=false,message="",scene=false){
+ function play(i,list=tracks,resume=false,message="",scene=false,startAt=null,shouldPlay=true){
   if(scene)sceneTrack.current=true;else if(!resume)sceneTrack.current=false
   const req=++session.current,song=list[i]
   clearTimeout(timer.current);audio.onerror=null
@@ -196,7 +196,12 @@ function mM(){
    if(current.current?.localBlob){URL.revokeObjectURL(current.current.localBlob);delete current.current.localBlob}
    audio.src=localAsset(song.src);current.current=song
   }else if(!resume || audio.ended) audio.currentTime=0
+  if(startAt!==null){
+   const seek=()=>{if(req===session.current)audio.currentTime=Math.min(startAt,Number.isFinite(audio.duration)?audio.duration:startAt)}
+   if(audio.readyState>0)seek();else audio.addEventListener("loadedmetadata",seek,{once:true})
+  }
   audio.volume=volume
+  if(!shouldPlay){setOn(false);return}
   function failed(){
    if(req!==session.current)return
    pause()
@@ -251,7 +256,7 @@ function mM(){
  const repeatIcon=()=>h("svg",{width:22,height:22,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round",children:h("path",{d:"m16 2 3 3-3 3M19 5H7a4 4 0 0 0-4 4v2m5 11-3-3 3-3m-3 3h12a4 4 0 0 0 4-4v-2"})})
  const group=(label,a,b)=>h("optgroup",{label,children:tracks.slice(a,b).map((t,k)=>h("option",{value:a+k,children:t.title+(t.url?" — "+t.artist+" · "+Math.round(t.secs)+" s":"")},a+k))},label)
  const split=0
- return {audio,pause,resume:()=>play(idx,tracks,true),playing:on,trackSrc:track.src,playTrack:src=>{const index=tracks.findIndex(t=>t.src===src);if(index<0){notify("Faixa indisponível.");return}play(index,tracks,false,"",true)},stopSceneTrack:()=>{sceneTrack.current=false;pause()},online:false,auto:()=>{
+ return {audio,pause,resume:()=>play(idx,tracks,true),playing:on,trackSrc:track.src,playTrack:src=>{const index=tracks.findIndex(t=>t.src===src);if(index<0){notify("Faixa indisponível.");return}if(!sceneTrack.current)sceneRestore.current={src:track.src,time:Number.isFinite(audio.currentTime)?audio.currentTime:0,playing:on};play(index,tracks,false,"",true)},stopSceneTrack:()=>{const previous=sceneRestore.current;sceneRestore.current=null;sceneTrack.current=false;pause();if(!previous)return;const index=tracks.findIndex(t=>t.src===previous.src);if(index<0){notify("Faixa anterior indisponivel.");return}play(index,tracks,false,"",false,previous.time,previous.playing)},online:false,auto:()=>{
   const openingTrackIndex=tracks.findIndex(t=>t.src==="assets/audio/wham-last-christmas.mp3")
   if(openingTrackIndex>=0){play(openingTrackIndex);return}
   const openingTrack=natalExtraTracks.find(t=>t.src==="assets/audio/wham-last-christmas.mp3")
@@ -1568,7 +1573,7 @@ function Bethlehem({radio}){
  ...["Em meio às luzes, aos presentes e às comemorações, que nunca nos esqueçamos do maior presente que já recebemos.","O nascimento de Jesus, que veio ao mundo para nos ensinar sobre o amor, a esperança, a humildade e o perdão.","Que a luz daquela estrela que brilhou em Belém continue iluminando nossos caminhos e que Jesus esteja sempre presente em nossos corações."].map((text,i)=>h("div",{"data-from":4+i*3,children:text},i)),
  h("strong",{"data-from":14,children:"Feliz Natal!"})]}),
  h("div",{className:"cast",role:"img","aria-label":"Snoopy, Woodstock e a turma contemplam o presépio",children:["Schroeder","Lucy","Charlie","Snoopy","Linus","Sally","Franklin","Woodstock"].map(sprite)}),
- h("div",{className:"bethTools",children:[radio.playing&&radio.trackSrc==="assets/audio/1.mp3"?null:h("button",{onClick:()=>radio.playTrack("assets/audio/1.mp3"),children:"Tocar Noite Feliz"}),h("button",{onClick:restart,children:"Rever"})]})
+ h("div",{className:"bethTools",children:[radio.playing&&radio.trackSrc==="assets/audio/1.mp3"?null:h("button",{onClick:()=>radio.playTrack("assets/audio/1.mp3"),children:"Tocar música"}),h("button",{onClick:restart,children:"Rever"})]})
  ]})})
 }
 
@@ -2902,8 +2907,8 @@ body .page.village :is(.bethLink,.wish-btn) img{width:min(8vw,10svh);aspect-rati
 .actor:nth-child(3),.actor:nth-child(5){bottom:6%}
 .actor.Snoopy{width:17%}
 .actor.bird{width:5%;position:absolute;background-size:300% 300%;aspect-ratio:1;translate:-50% 0}
-.bethTools{position:absolute;right:3%;bottom:max(4%,var(--sill));display:flex;gap:6px}
-.bethTools button{border:1px solid #f6d999aa;background:#0e233fe6;color:#fff2d3;border-radius:25px;padding:7px 13px;font:700 14px Nunito,sans-serif;min-height:38px}
+.bethTools{position:absolute;right:3%;bottom:max(4%,var(--sill));display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px}
+.bethTools button{border:1px solid #f6d999aa;background:#0e233fe6;color:#fff2d3;border-radius:25px;padding:7px 13px;font:700 14px Nunito,sans-serif;min-height:38px;white-space:nowrap;flex-shrink:0}
 @media(max-aspect-ratio:6/5),(max-height:474px){
  .bethStage{display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:100%;height:auto;padding-top:calc(var(--navTop) + var(--knob) + 4px)}
  .heavens{object-fit:cover;height:100%;opacity:.75;mask-image:linear-gradient(black 28%,#0004 63%,transparent 92%)}
@@ -2913,7 +2918,7 @@ body .page.village :is(.bethLink,.wish-btn) img{width:min(8vw,10svh);aspect-rati
  .bethTitle strong{font-size:3.5em}
  .verse>div{margin-bottom:.55em}
  .cast{position:relative;bottom:auto;left:auto;width:min(98%,760px);margin:3.2em 0 1.5%}
- .bethTools{top:var(--navTop);right:var(--pad);bottom:auto}
+ .bethTools{top:calc(var(--navTop) + var(--knob) + 8px);right:var(--pad);bottom:auto}
  .bethTools button{font-size:12px;padding:4px 9px;min-height:var(--knob)}
 }
 @media(max-height:474px) and (min-aspect-ratio:6/5){
@@ -3459,7 +3464,7 @@ body .page.belem .bethTools button{min-width:min(21vw,94px);min-height:var(--kno
  body .page.belem .vision{position:relative;grid-area:1/1;left:auto;top:auto;translate:none;margin:7svh auto 2svh;width:min(35vw,48svh)}
  body .page.belem .cast{position:relative;grid-area:2/1;inset:auto;width:min(100%,110svh);margin:1svh auto 0}
  body .page.belem .verse{position:relative;grid-area:1/2/3/3;inset:auto;translate:none;width:min(94%,650px);margin:0 auto;align-self:center;font-size:clamp(12px,min(1.65vw,2.5svh),24px);line-height:1.26}
- body .page.belem .bethTools{bottom:auto;top:var(--navTop)}
+ body .page.belem .bethTools{bottom:auto;top:calc(var(--navTop) + var(--knob) + 8px)}
 }
 @media(min-aspect-ratio:6/5) and (max-height:560px){
  body .page.belem .verse{font-size:clamp(11.5px,min(2.1vw,3.1svh),14px);line-height:1.16}
