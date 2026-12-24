@@ -103,7 +103,7 @@ body .page.door .entry .threshold{max-width:94vw}
  background-image:url("../images/natal-central-house-bg.webp");
  background-position:center;background-repeat:no-repeat;background-size:cover;z-index:auto
 }
-body .page.village .objects{z-index:6}
+body .page.village .objects{z-index:10}
 body .page.village .land>svg:last-child{z-index:auto}
 @media(max-aspect-ratio:11/10){
  body .page.village .bank{
@@ -116,7 +116,7 @@ body .page.village .land>svg:last-child{z-index:auto}
  body .page.village .wish-btn{z-index:6}
 }
 .page.village .central-house{
- position:absolute;z-index:8;top:37%;left:50%;width:min(25vw,36vh);height:min(24vh,34vw);
+ position:absolute;z-index:12;top:37%;left:50%;width:min(25vw,36vh);height:min(24vh,34vw);
  translate:-50% 0;border:0;border-radius:20%;background:transparent;cursor:pointer
 }
 .page.village .central-house:hover{background:radial-gradient(ellipse,#ffe38a44,transparent 72%)}
